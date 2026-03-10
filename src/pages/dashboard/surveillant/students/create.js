@@ -94,7 +94,7 @@ export const getServerSideProps = async ({ req, res }) => {
   });
 
   const classes = await serverFetch({
-    uri: routes.api_route.alazhar.get.classes.all
+    uri: (routes.api_route.alazhar.get.classes.all + '&pagination[limit]=-1')
       .replace('%schoolId', school?.id)
       .replace('%activeSchoolYear', activeSchoolYear),
     user_token: token,

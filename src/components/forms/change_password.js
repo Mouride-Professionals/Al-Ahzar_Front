@@ -88,7 +88,7 @@ export const ChangePasswordForm = () => {
         description: t('toast.success'),
         status: 'success',
       });
-      signOut();
+      signOut({ callbackUrl: '/user/auth' });
     } catch (error) {
       toast({
         title: t('toast.errorTitle'),

@@ -128,7 +128,7 @@ export const DesktopDashboardLayoutView = ({
                     {/* Logout Option */}
                     <Box
                       _hover={{ cursor: 'pointer', color: colors.primary.regular }}
-                      onClick={signOut}
+                      onClick={() => signOut({ callbackUrl: '/user/auth' })}
                     >
                       {t('logout')}
                     </Box>
@@ -264,7 +264,7 @@ export const MobileDashboardLayoutView = ({
               <Box
                 _hover={{ cursor: 'pointer', color: colors.primary.regular }}
                 onClick={() => {
-                  signOut();
+                  signOut({ callbackUrl: '/user/auth' });
                   onClose();
                 }}
                 py={2}
