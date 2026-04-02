@@ -242,8 +242,16 @@
                 "paymentStatus": "Payment Status",
                 "validateEnrollment": "Confirm Enrollment",
                 "waitingForFinance": "Awaiting Finance",
+                "enrollmentConfirmedExonerated": "Enrollment confirmed — student is exonerated",
                 "reEnroll": "Re-enroll",
                 "updateStudent": "Update Student",
+                "deleteStudent": "Delete Student",
+                "deleteDialogTitle": "Delete Student",
+                "deleteDialogMessage": "Are you sure you want to delete student",
+                "deleteDialogConfirm": "Delete",
+                "deleteDialogCancel": "Cancel",
+                "deleteSuccess": "Student deleted successfully",
+                "deleteError": "Unable to delete this student",
                 "enrollNewStudent": "Enroll New Student",
                 "tutor": "Guardian",
                 "phone": "Phone",
@@ -1349,6 +1357,10 @@
                     },
                     "errors": {
                         "problem": "An error occurred while confirming the enrollment"
+                    },
+                    "exonerated": {
+                        "title": "Student is fully exonerated",
+                        "message": "This student is exempt from all fees. No payment is required. Click the button below to confirm the enrollment."
                     }
                 },
                 "enrollment": {

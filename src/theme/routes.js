@@ -159,6 +159,9 @@ export const themeRoutes = {
         user: '/users/%id',
         payment: '/payments/%id',
       },
+      delete: {
+        student: '/students/%id/safe-delete',
+      },
     },
   },
 };

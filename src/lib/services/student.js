@@ -86,3 +86,24 @@ export const updateEnrollment = async ({ enrollment, payload, token }) => {
     user_token: token,
   });
 };
+
+export const confirmEnrollment = async ({ enrollment, token }) => {
+  return await fetcher({
+    uri: routes.api_route.alazhar.update.enrollment.replace('%id', enrollment),
+    options: {
+      method: 'PUT',
+      body: { data: { isConfirmed: true } },
+    },
+    user_token: token,
+  });
+};
+
+export const deleteStudent = async ({ studentId, token }) => {
+  return await fetcher({
+    uri: routes.api_route.alazhar.delete.student.replace('%id', studentId),
+    options: {
+      method: 'DELETE',
+    },
+    user_token: token,
+  });
+};

@@ -242,8 +242,16 @@
                 "paymentStatus": "Statut de paiement",
                 "validateEnrollment": "Confirmer l’inscription",
                 "waitingForFinance": "En attente du service financier",
+                "enrollmentConfirmedExonerated": "Inscription confirmée — élève exonéré",
                 "reEnroll": "Réinscrire",
-                "updateStudent": "Modifier l'étudiant",
+                "updateStudent": "Modifier l’étudiant",
+                "deleteStudent": "Supprimer l’élève",
+                "deleteDialogTitle": "Supprimer l’élève",
+                "deleteDialogMessage": "Êtes-vous sûr de vouloir supprimer l’élève",
+                "deleteDialogConfirm": "Supprimer",
+                "deleteDialogCancel": "Annuler",
+                "deleteSuccess": "Élève supprimé avec succès",
+                "deleteError": "Impossible de supprimer cet élève",
                 "enrollNewStudent": "Inscrire un nouvel élève",
                 "tutor": "Tuteur",
                 "phone": "Téléphone",
@@ -1349,6 +1357,10 @@
                     },
                     "errors": {
                         "problem": "Une erreur s’est produite lors de la confirmation"
+                    },
+                    "exonerated": {
+                        "title": "Élève exonéré de tous les frais",
+                        "message": "Cet élève bénéficie d’une exonération complète. Aucun paiement n’est requis. Cliquez sur le bouton ci-dessous pour confirmer l’inscription."
                     }
                 },
                 "enrollment": {

@@ -242,8 +242,16 @@
                 "paymentStatus": "حالة الدفع",
                 "validateEnrollment": "تأكيد التسجيل",
                 "waitingForFinance": "في انتظار القسم المالي",
+                "enrollmentConfirmedExonerated": "تم تأكيد التسجيل — الطالب معفى",
                 "reEnroll": "إعادة التسجيل",
                 "updateStudent": "تحديث الطالب",
+                "deleteStudent": "حذف الطالب",
+                "deleteDialogTitle": "حذف الطالب",
+                "deleteDialogMessage": "هل أنت متأكد من حذف الطالب",
+                "deleteDialogConfirm": "حذف",
+                "deleteDialogCancel": "إلغاء",
+                "deleteSuccess": "تم حذف الطالب بنجاح",
+                "deleteError": "لا يمكن حذف هذا الطالب",
                 "enrollNewStudent": "تسجيل طالب جديد",
                 "tutor": "ولي الأمر",
                 "phone": "رقم الهاتف",
@@ -1347,6 +1355,10 @@
                     },
                     "errors": {
                         "problem": "حدث خطأ أثناء التاكيد"
+                    },
+                    "exonerated": {
+                        "title": "الطالب معفى من جميع الرسوم",
+                        "message": "هذا الطالب معفى بالكامل من الرسوم. لا يلزم أي دفع. انقر على الزر أدناه لتأكيد التسجيل."
                     }
                 },
                 "enrollment": {

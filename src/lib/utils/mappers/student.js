@@ -147,6 +147,7 @@ export const mapStudentsDataTableForEnrollments = ({ enrollments }) => {
           enrollmentDate,
           // enrollmentNumber is provided by the backend on the enrollment entity
           enrollmentNumber,
+          isConfirmed,
           schoolYear: {
             data: { id: schoolYearId },
           },
@@ -194,7 +195,7 @@ export const mapStudentsDataTableForEnrollments = ({ enrollments }) => {
       )
         ? true
         : false;
-      const enrollmentConfirmed = paymentRecords.length > 0;
+      const enrollmentConfirmed = isConfirmed || paymentRecords.length > 0;
 
       return {
         id: studentId,
@@ -221,6 +222,7 @@ export const mapStudentsDataTableForEnrollments = ({ enrollments }) => {
         payments,
         isCurrentMonthPaid,
         enrollmentConfirmed,
+        isConfirmed: isConfirmed || false,
       };
     });
   }

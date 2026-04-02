@@ -1,4 +1,10 @@
 import {
+  AlertDialog,
+  AlertDialogBody,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogOverlay,
   Box,
   Button,
   Card,
@@ -24,7 +30,7 @@ import {
   DEFAULT_ROWS_PER_PAGE,
   ROWS_PER_PAGE_OPTIONS,
 } from '@constants/pagination';
-import { addPaymentFormHandler, monthlyPaymentFormHandler } from '@handlers';
+import { addPaymentFormHandler, deleteStudentHandler, monthlyPaymentFormHandler } from '@handlers';
 import { colors, routes } from '@theme';
 import { ACCESS_ROUTES } from '@utils/mappers/menu';
 import { mapStudentsDataTableForEnrollments } from '@utils/mappers/student';
@@ -56,6 +62,7 @@ const ExpandedComponent = ({ data, classrooms, role, user_token }) => {
   } = routes.page_route;
 
   const {
+    id: studentId,
     firstname,
     lastname,
     level,
@@ -68,6 +75,7 @@ const ExpandedComponent = ({ data, classrooms, role, user_token }) => {
     type,
     socialStatus,
     registrationComment,
+    isConfirmed,
     payments: { data: payment_history },
   } = data;
 
@@ -80,10 +88,13 @@ const ExpandedComponent = ({ data, classrooms, role, user_token }) => {
   const [isDialogOpen, setDialogOpen] = useState(false);
   const [isPaymentModalOpen, setPaymentModalOpen] = useState(false);
   const [isAddPaymentOpen, setAddPaymentOpen] = useState(false);
+  const [isDeleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [isDeletingStudent, setIsDeletingStudent] = useState(false);
   const [selectedClassroom, setSelectedClassroom] = useState('');
   const [fieldError, setFieldError] = useState('');
   const [hasSucceeded, setHasSucceeded] = useState(false);
   const [showAllPayments, setShowAllPayments] = useState(false);
+  const deleteDialogCancelRef = useRef();
 
   const openDialog = () => setDialogOpen(true);
   const closeDialog = () => setDialogOpen(false);
@@ -164,6 +175,30 @@ const ExpandedComponent = ({ data, classrooms, role, user_token }) => {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleDeleteStudent = async () => {
+    setIsDeletingStudent(true);
+    await deleteStudentHandler({
+      studentId,
+      token: user_token,
+      onSuccess: () => {
+        setDeleteDialogOpen(false);
+        toast({
+          title: t('deleteSuccess'),
+          status: 'success',
+        });
+        router.refresh();
+      },
+      onError: () => {
+        setDeleteDialogOpen(false);
+        setIsDeletingStudent(false);
+        toast({
+          title: t('deleteError'),
+          status: 'error',
+        });
+      },
+    });
   };
 
   const classroomOptions = classrooms.map((classroom) => ({
@@ -404,7 +439,7 @@ const ExpandedComponent = ({ data, classrooms, role, user_token }) => {
                     {t('paymentStatus')}
                   </Text>
 
-                  {payment_history.length === 0 && (
+                  {payment_history.length === 0 && !isConfirmed && (
                     <Stack spacing={3}>
                       {ACCESS_ROUTES.isCashier(role.name) ? (
                         <Button
@@ -426,6 +461,12 @@ const ExpandedComponent = ({ data, classrooms, role, user_token }) => {
                         </Text>
                       )}
                     </Stack>
+                  )}
+
+                  {payment_history.length === 0 && isConfirmed && (
+                    <Text fontSize={{ base: 'sm', md: 'md' }} color="green.600" fontWeight="500">
+                      {t('enrollmentConfirmedExonerated')}
+                    </Text>
                   )}
 
                   {type && payment_history.length > 0 && (
@@ -735,6 +776,20 @@ const ExpandedComponent = ({ data, classrooms, role, user_token }) => {
                   </Button>
                 </WrapItem>
               )}
+
+              {ACCESS_ROUTES.isSurveillant(role.name) && !isConfirmed && (
+                <WrapItem w={{ base: '100%', sm: 'auto' }}>
+                  <Button
+                    onClick={() => setDeleteDialogOpen(true)}
+                    colorScheme="red"
+                    variant="outline"
+                    size={{ base: 'sm', md: 'md' }}
+                    w={{ base: '100%', sm: 'auto' }}
+                  >
+                    {t('deleteStudent')}
+                  </Button>
+                </WrapItem>
+              )}
             </Wrap>
 
             {/* Modals */}
@@ -769,6 +824,39 @@ const ExpandedComponent = ({ data, classrooms, role, user_token }) => {
               alreadyPaidMonths={alreadyPaidMonthsList}
               allowedMonths={allowedMonths}
             />
+
+            <AlertDialog
+              isOpen={isDeleteDialogOpen}
+              leastDestructiveRef={deleteDialogCancelRef}
+              onClose={() => setDeleteDialogOpen(false)}
+            >
+              <AlertDialogOverlay>
+                <AlertDialogContent>
+                  <AlertDialogHeader fontSize="lg" fontWeight="bold">
+                    {t('deleteDialogTitle')}
+                  </AlertDialogHeader>
+                  <AlertDialogBody>
+                    {t('deleteDialogMessage')} <strong>{firstname} {lastname}</strong> ?
+                  </AlertDialogBody>
+                  <AlertDialogFooter gap={3}>
+                    <Button
+                      ref={deleteDialogCancelRef}
+                      onClick={() => setDeleteDialogOpen(false)}
+                      variant="outline"
+                    >
+                      {t('deleteDialogCancel')}
+                    </Button>
+                    <Button
+                      colorScheme="red"
+                      onClick={handleDeleteStudent}
+                      isLoading={isDeletingStudent}
+                    >
+                      {t('deleteDialogConfirm')}
+                    </Button>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialogOverlay>
+            </AlertDialog>
           </CardBody>
         </Card>
       </BoxZone>

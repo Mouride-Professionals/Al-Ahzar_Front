@@ -9,9 +9,11 @@ import {
 } from '@services/school';
 import { createSchoolYear, updateSchoolYear } from '@services/school_year';
 import {
+  confirmEnrollment,
   confirmStudent,
   createPayment,
   createStudent,
+  deleteStudent,
   enrollStudent,
   updateEnrollment,
   updateStudent,
@@ -124,53 +126,51 @@ export const confirmEnrollmentFormHandler = async ({
   enrollment,
   student,
   data,
+  socialStatus,
   setSubmitting,
   setFieldError,
   token,
   setHasSucceeded,
 }) => {
   try {
-    // Map the primary enrollment payment data
-    const enrollmentPaymentPayload = mapPaymentBody({
-      data: {
-        amount: data.enrollmentFee,
-        enrollmentId: enrollment,
-        paymentType: 'enrollment',
-      },
-    });
+    const isExonerated = socialStatus === 'Tout tarifs offerts';
 
-    // Create the primary enrollment payment
-    const payment = await createPayment({
-      payload: enrollmentPaymentPayload,
-      token,
-    });
+    if (!isExonerated) {
+      // Create the primary enrollment payment
+      const enrollmentPaymentPayload = mapPaymentBody({
+        data: {
+          amount: data.enrollmentFee,
+          enrollmentId: enrollment,
+          paymentType: 'enrollment',
+        },
+      });
+      await createPayment({ payload: enrollmentPaymentPayload, token });
 
-    // Define a mapping from fee keys to their associated payment types
-    const feeMapping = {
-      monthlyFee: 'monthly',
-      blouseFee: 'blouse',
-      examFee: 'exam',
-      parentContributionFee: 'parentContribution',
-    };
-
-    // For each additional fee, create a separate payment record if a fee is provided.
-    for (const [feeKey, paymentType] of Object.entries(feeMapping)) {
-      const feeValue = data[feeKey];
-      if (feeValue != null && feeValue !== 0) {
-        const extraPaymentPayload = mapPaymentBody({
-          data: {
-            amount: feeValue,
-            enrollmentId: enrollment,
-            paymentType: paymentType,
-            monthOf: paymentType === 'monthly' ? data.monthOf : null,
-          },
-        });
-        await createPayment({
-          payload: extraPaymentPayload,
-          token,
-        });
+      // For each additional fee, create a separate payment record if a fee is provided.
+      const feeMapping = {
+        monthlyFee: 'monthly',
+        blouseFee: 'blouse',
+        examFee: 'exam',
+        parentContributionFee: 'parentContribution',
+      };
+      for (const [feeKey, paymentType] of Object.entries(feeMapping)) {
+        const feeValue = data[feeKey];
+        if (feeValue != null && feeValue !== 0) {
+          const extraPaymentPayload = mapPaymentBody({
+            data: {
+              amount: feeValue,
+              enrollmentId: enrollment,
+              paymentType: paymentType,
+              monthOf: paymentType === 'monthly' ? data.monthOf : null,
+            },
+          });
+          await createPayment({ payload: extraPaymentPayload, token });
+        }
       }
     }
+
+    // Always mark the enrollment as confirmed
+    await confirmEnrollment({ enrollment, token });
 
     setHasSucceeded(true);
   } catch (err) {
@@ -923,5 +923,14 @@ export const paymentCancellationHandler = async ({
     );
   } finally {
     setSubmitting(false);
+  }
+};
+
+export const deleteStudentHandler = async ({ studentId, token, onSuccess, onError }) => {
+  try {
+    await deleteStudent({ studentId, token });
+    onSuccess?.();
+  } catch (err) {
+    onError?.(err);
   }
 };
