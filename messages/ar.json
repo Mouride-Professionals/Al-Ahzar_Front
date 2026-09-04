@@ -211,6 +211,10 @@
                 "defaultSchool": "الإدارة العامة",
                 "siteName": "الأزهر"
             },
+            "betaBanner": {
+                "message": "نسخة جديدة من الأزهر متوفرة الآن للتجربة.",
+                "cta": "جرّب النسخة التجريبية"
+            },
             "header": {
                 "schoolYearSelector": {
                     "label": "السنة الدراسية",

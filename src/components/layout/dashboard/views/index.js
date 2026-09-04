@@ -21,6 +21,7 @@ import {
   useDisclosure,
   VStack,
 } from '@chakra-ui/react';
+import { BetaBanner } from '@components/layout/BetaBanner';
 import { MenuBreadcrumb } from '@components/common/menu';
 import { SchoolYearSelector } from '@components/common/school_year_selector';
 import { MainMenus } from '@components/func/home/menu';
@@ -140,6 +141,8 @@ export const DesktopDashboardLayoutView = ({
         </Container>
       </Stack>
 
+      <BetaBanner />
+
       <Stack py={40.01} minH={'83.1vh'} w={'100%'}>
         <Container maxW={'container.xl'}>
           <MenuBreadcrumb currentPage={currentPage} />
@@ -225,7 +228,7 @@ export const MobileDashboardLayoutView = ({
         <MainMenus role={role} />
       </HStack>
 
-
+      <BetaBanner />
 
       {/* Drawer for Menu */}
       <Drawer isOpen={isOpen} placement="left" onClose={onClose}>

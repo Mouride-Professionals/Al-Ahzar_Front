@@ -211,6 +211,10 @@
                 "defaultSchool": "General Directorate",
                 "siteName": "Al Azhar"
             },
+            "betaBanner": {
+                "message": "A new version of Al Azhar is available in preview.",
+                "cta": "Try the beta version"
+            },
             "header": {
                 "schoolYearSelector": {
                     "label": "School Year",
